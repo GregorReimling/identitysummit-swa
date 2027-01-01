@@ -1,197 +1,84 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { pastYears } from '../data/years';
+
+const photosUrl = 'https://photos.google.com/share/AF1QipMUNyUdHsbrRWa8zUrs-DBeeEkVLoG460azZ2kD7Z3Jfwv3dVD_M-H-gusedEA-6w?key=UkprMGw3WUthWUIwYWpSNWZBMHdGeXY3dGZiUnRR';
+
+const stats = [
+    { value: '160', label: 'Attendees' },
+    { value: '11', label: 'Sessions' },
+    { value: '12', label: 'Speakers' },
+    { value: '8', label: 'Sponsors' },
+];
+
+const sponsors = [
+    { name: 'adesso SE', url: 'https://www.adesso.de/en', logo: 'adesso.svg' },
+    { name: 'glueckkanja AG', url: 'https://www.glueckkanja.com/en', logo: 'glueckkanja.png' },
+    { name: 'TOKEN2', url: 'https://www.token2.com/', logo: 'token2.png' },
+    { name: 'Robopack', url: 'https://tenantmanager.com/', logo: 'Robopack-logo-Hocus-Pocus.svg' },
+    { name: 'E.ON', url: 'https://www.eon.com/', logo: 'eon-red-rgb.png' },
+    { name: 'Teal', url: 'https://www.teal-consulting.de/', logo: 'teal-logo-gruen-pink.png' },
+    { name: 'Semperis', url: 'https://www.semperis.com/', logo: 'semperis-logo-full-color.svg' },
+    { name: 'MSC Cyber Guard', url: 'https://msc-cyberguard.de/', logo: 'msc-cyber-guard-logo-resized.png' },
+];
 ---
 
-
-<script type="application/ld+json" is:inline>
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "Cloud Identity Summit 2026",
-  "startDate": "2026-11-03",
-  "location": {
-    "@type": "Place",
-    "name": "Frankfurt am Main",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Frankfurt",
-      "addressCountry": "DE"
-    }
-  },
-  "description": "The community conference for cloud identity professionals. Deep insights on identity, security, and access management.",
-  "organizer": {
-    "@type": "Organization",
-    "name": "Cloud Identity Summit Team"
-  }
-}
-</script>
-
-<Layout title="Cloud Identity Summit 2026">
-    <!-- HERO BEREICH START -->
-    <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 px-4 text-center flex-grow bg-cover bg-center" style="background-image: url('/images/frankfurt-skyline.jpg');">
-        
+<Layout title="Cloud Identity Summit">
+    <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 px-4 text-center bg-cover bg-center" style="background-image: url('/images/frankfurt-skyline.jpg');">
         <div class="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/70 to-slate-950"></div>
 
         <div class="relative z-10 max-w-4xl mx-auto">
             <div class="text-blue-400 font-mono text-sm mb-6 tracking-wider uppercase drop-shadow-md">
                 Cloud Identity Summit 2026 · Frankfurt
             </div>
-            
+
             <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-tight mb-6 drop-shadow-lg">
-                Identity.<br/>
-                Security.<br/>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">2026.</span>
+                Thank you for<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">joining us.</span>
             </h1>
-            
+
             <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto drop-shadow">
-                Learn + Connect Identity Experts and Community
+                We were sold out. See you again in Q3 2027!
             </p>
 
-        <div class="flex justify-center items-center gap-8 md:gap-16 mb-12">
-            <div class="flex flex-col items-center">
-                <span class="text-blue-400 text-sm font-bold uppercase tracking-widest mb-2">Date</span>
-                <span class="text-white text-xl md:text-2xl font-semibold drop-shadow-md">November 3, 2026</span>
-            </div>
-        <div class="w-px h-12 bg-slate-700/80"></div>
-            <div class="flex flex-col items-center">
-                <span class="text-blue-400 text-sm font-bold uppercase tracking-widest mb-2">Location</span>
-                <span class="text-white text-xl md:text-2xl font-semibold drop-shadow-md">Frankfurt, Germany</span>
-            </div>
-        </div>
-
-            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
-                <a href="/tickets" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3.5 rounded-lg font-semibold transition shadow-lg">🎟 Get Tickets</a>
-                <a href="/agenda" class="bg-slate-900/80 border border-slate-700 hover:bg-slate-800 text-white px-8 py-3.5 rounded-lg font-semibold transition backdrop-blur-md">View Agenda</a>
-            </div>
-
-            <div id="countdown" class="flex justify-center gap-4 text-center font-mono drop-shadow-xl hidden">
-                <div class="bg-slate-900/80 border border-slate-700/50 rounded-xl p-4 min-w-[90px] backdrop-blur-md">
-                    <span id="cd-days" class="block text-3xl font-bold text-white mb-1">--</span>
-                    <span class="text-xs text-slate-400 uppercase tracking-wider">Days</span>
-                </div>
-                <div class="text-2xl font-bold text-slate-500 self-center">:</div>
-                <div class="bg-slate-900/80 border border-slate-700/50 rounded-xl p-4 min-w-[90px] backdrop-blur-md">
-                    <span id="cd-hours" class="block text-3xl font-bold text-white mb-1">--</span>
-                    <span class="text-xs text-slate-400 uppercase tracking-wider">Hours</span>
-                </div>
-                <div class="text-2xl font-bold text-slate-500 self-center">:</div>
-                <div class="bg-slate-900/80 border border-slate-700/50 rounded-xl p-4 min-w-[90px] backdrop-blur-md">
-                    <span id="cd-mins" class="block text-3xl font-bold text-white mb-1">--</span>
-                    <span class="text-xs text-slate-400 uppercase tracking-wider">Minutes</span>
-                </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href={photosUrl} target="_blank" rel="noopener" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3.5 rounded-lg font-semibold transition shadow-lg">📸 View Photos</a>
+                <a href="/archive/2026" class="bg-slate-900/80 border border-slate-700 hover:bg-slate-800 text-white px-8 py-3.5 rounded-lg font-semibold transition backdrop-blur-md">Agenda &amp; Speakers 2026</a>
             </div>
         </div>
     </section>
-    <!-- HERO BEREICH ENDE -->
 
-<!-- HERO BEREICH ENDE -->
-
-<!-- HERO BEREICH ENDE -->
-
-    <!-- SPONSOREN TICKER VORERST AUSGEBLENDET (Warten auf SVG Logos) 
-    <div class="bg-slate-900/50 border-b border-slate-800/50 py-8 overflow-hidden w-full">
-        <div class="max-w-4xl mx-auto px-4 mb-6 text-center">
-            <span class="text-slate-500 text-xs uppercase tracking-widest font-semibold">Supported by our amazing Partners</span>
-        </div>
-        <div class="relative w-full flex overflow-hidden">
-            <div class="flex w-[200%] animate-scroll items-center">
-                <div class="flex w-1/2 justify-around items-center px-4 gap-8">
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/adesso.svg" alt="adesso" class="max-h-full max-w-full object-contain brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/eon-red-rgb.png" alt="E.ON" class="max-h-full max-w-full object-contain brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/glueckkanja.png" alt="Glück und Kanja" class="max-h-full max-w-full object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/token2.png" alt="Token2" class="max-h-full max-w-full object-contain opacity-60 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                </div>
-                <div class="flex w-1/2 justify-around items-center px-4 gap-8">
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/adesso.svg" alt="adesso" class="max-h-full max-w-full object-contain brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/eon-red-rgb.png" alt="E.ON" class="max-h-full max-w-full object-contain brightness-0 invert opacity-50 hover:brightness-100 hover:invert-0 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/glueckkanja.png" alt="Glück und Kanja" class="max-h-full max-w-full object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                    <div class="w-32 h-12 flex items-center justify-center">
-                        <img src="/images/sponsors/token2.png" alt="Token2" class="max-h-full max-w-full object-contain opacity-60 hover:opacity-100 transition-all duration-500" />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    -->
-
-    <main class="max-w-4xl mx-auto px-4 py-20 w-full">
-    <main class="max-w-4xl mx-auto px-4 py-20 w-full">
-        <!-- KEYNOTE SPOTLIGHT -->
-<section class="max-w-4xl mx-auto px-4 mb-24">
-    <div class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 border border-blue-500/30 rounded-3xl p-8 md:p-12 shadow-2xl overflow-hidden">
-        <!-- Background Glow -->
-        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
-        
-        <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center">
-            <!-- Speaker Image Placeholder -->
-            <div class="shrink-0">
-                <div class="w-40 h-40 rounded-2xl bg-slate-800 border-2 border-blue-500/50 overflow-hidden shadow-lg">
-                    <!-- Ersetze durch dein Bild -->
-                    <img src="/images/speakers/eric-woodruff.jpg" alt="Eric Woodruff" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%231e293b\'/><text x=\'50\' y=\'50\' font-family=\'Arial\' font-size=\'40\' fill=\'%23475569\' dominant-baseline=\'middle\' text-anchor=\'middle\'>EW</text></svg>'"/>
-                </div>
-                <div class="mt-4 flex items-center justify-center gap-2 bg-blue-900/30 text-blue-300 text-xs font-bold px-3 py-1 rounded-full border border-blue-500/20">
-                    <span>🇺🇸 Flying in from USA</span>
-                </div>
-            </div>
-
-            <!-- Content -->
-            <div class="flex-grow">
-                <div class="inline-flex items-center gap-2 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4">
-                    <span>★ Keynote Speaker</span>
-                </div>
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Eric Woodruff</h2>
-                <h3 class="text-xl text-blue-400 font-semibold mb-6 italic">"Identity Security Kindergeburtstag"</h3>
-                
-                <p class="text-slate-300 text-sm leading-relaxed mb-6 line-clamp-4">
-                    You're all invited to the 14th birthday of identity being the "new" security perimeter! And what better way to celebrate than to take a deep look at its slightly strained relationship within cybersecurity! Just like all teenagers, the identity security perimeter is going through a lot of changes...
-                </p>
-                
-                <a href="#agenda" class="text-blue-400 hover:text-white font-semibold transition flex items-center gap-2">
-                    Read more in the agenda →
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
+    <div class="max-w-4xl mx-auto px-4 py-20 w-full">
         <section class="mb-24">
-            <div class="text-blue-500 text-sm font-bold tracking-wider uppercase mb-3">About the Event</div>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">What is the Cloud Identity Summit?</h2>
-            
-            <div class="text-slate-300 text-lg leading-relaxed">
-                <p class="mb-6">
-                    The Cloud Identity Summit focuses on Cloud Identity Management — identity protection, managing external accounts, passwordless authentication and much more. It is a free community event that brings together an international group of participants from different areas and industries, with a focus on knowledge exchange.
-                </p>
-                <p class="mb-10">
-                    The Cloud Identity Summit 2026 will take place on <strong class="text-white font-semibold">3. November 2026</strong> in Frankfurt. We are looking for sponsors and partners who support us — without them, we would not be able to offer this conference for free.
-                </p>
+            <div class="text-blue-500 text-sm font-bold tracking-wider uppercase mb-3">2026 in Numbers</div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">A sold-out summit</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                {stats.map((stat) => (
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+                        <span class="block text-4xl font-extrabold text-white mb-1">{stat.value}</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider">{stat.label}</span>
+                    </div>
+                ))}
             </div>
+        </section>
 
-            <div class="flex flex-wrap gap-4">
-                <a href="/tickets" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold transition">🎟 Get Tickets</a>
-                <a href="/call-for-sponsors" class="bg-slate-800 border border-slate-700 hover:bg-slate-700 text-white px-6 py-3 rounded-lg font-semibold transition">Become a Sponsor</a>
+        <section class="mb-24">
+            <div class="text-blue-500 text-sm font-bold tracking-wider uppercase mb-3">Thank You</div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Our 2026 Sponsors</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {sponsors.map((sponsor) => (
+                    <a href={sponsor.url} target="_blank" rel="noopener" class="h-24 bg-slate-100 rounded-xl flex items-center justify-center p-5 hover:bg-white transition">
+                        <img src={`/images/sponsors/${sponsor.logo}`} alt={`${sponsor.name} Logo`} class="max-h-full max-w-full object-contain" />
+                    </a>
+                ))}
             </div>
         </section>
 
         <section>
             <div class="text-blue-500 text-sm font-bold tracking-wider uppercase mb-3">Archive</div>
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Past Events</h2>
-            
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {['2025', '2024', '2023', '2022', '2021', '2020'].map((year) => (
+                {pastYears.map((year) => (
                     <a href={`/archive/${year}`} class="bg-slate-900/50 border border-slate-800 hover:border-slate-600 hover:bg-slate-800 rounded-xl p-6 flex justify-between items-center transition group">
                         <span class="text-xl font-bold text-slate-400 group-hover:text-white transition">{year}</span>
                         <span class="text-slate-600 group-hover:text-blue-400 transition">→</span>
@@ -199,50 +86,5 @@ import Layout from '../layouts/Layout.astro';
                 ))}
             </div>
         </section>
-    </main>
-
-    <script is:inline>
-        document.addEventListener('DOMContentLoaded', function() {
-            const eventDate = new Date("2026-11-03T09:00:00").getTime();
-            
-            function updateCountdown() {
-                const now = new Date().getTime();
-                const diff = eventDate - now;
-                const el = document.getElementById('countdown');
-                
-                if (diff <= 0) {
-                    if(el) el.style.display = 'none';
-                    return;
-                }
-                
-                if(el) el.classList.remove('hidden');
-                
-                const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                
-                const dEl = document.getElementById('cd-days');
-                const hEl = document.getElementById('cd-hours');
-                const mEl = document.getElementById('cd-mins');
-                
-                if(dEl) dEl.textContent = String(days).padStart(2, '0');
-                if(hEl) hEl.textContent = String(hours).padStart(2, '0');
-                if(mEl) mEl.textContent = String(mins).padStart(2, '0');
-            }
-            
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-        });
-    </script>
+    </div>
 </Layout>
-
-<!-- NEU: CSS für die Ticker-Animation -->
-<style>
-    @keyframes scroll {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-    }
-    .animate-scroll {
-        animation: scroll 30s linear infinite;
-    }
-</style>
