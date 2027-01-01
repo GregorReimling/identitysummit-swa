@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import Footer from '../components/Footer.astro';
 import { pastYears } from '../data/years'; 
 
 const { 
@@ -55,7 +54,6 @@ const socialImageURL = new URL(image, site);
                 </div>
             </div>
 
-            <a href="/venue" class="text-slate-200 hover:text-white transition text-lg font-medium">Venue</a>
             <a href="/tickets" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-lg transition text-lg font-semibold">Tickets</a>
         </div>
 
@@ -67,7 +65,6 @@ const socialImageURL = new URL(image, site);
     <div id="mobile-menu" class="hidden md:hidden absolute top-24 left-0 w-full bg-slate-950/95 border-b border-slate-800 p-8 flex flex-col gap-6 text-center z-40">
         <a href="/team" class="text-2xl text-white font-medium">Team</a>
         <a href="/sponsors" class="text-2xl text-white font-medium">Sponsors</a>
-        <a href="/venue" class="text-2xl text-white font-medium">Venue</a>
         <div class="flex flex-col gap-3">
             <span class="text-sm text-slate-500 uppercase tracking-widest">Past Summits</span>
             {pastYears.map(year => (
@@ -89,7 +86,7 @@ const socialImageURL = new URL(image, site);
 
     <footer class="border-t border-slate-900 bg-slate-950 py-10 mt-auto">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-500">
-            <span>© 2026 Cloud Identity Summit</span>
+            <span>© {new Date().getFullYear()} Cloud Identity Summit</span>
             <div class="flex gap-8">
                 <a href="/impressum" class="hover:text-slate-300 transition">Impressum</a>
                 <a href="/datenschutz" class="hover:text-slate-300 transition">Datenschutz</a>
