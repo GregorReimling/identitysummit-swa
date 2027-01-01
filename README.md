@@ -1,46 +1,22 @@
-# Astro Starter Kit: Basics
+# Cloud Identity Summit Website
 
-```sh
-npm create astro@latest -- --template basics
-```
+Website der Cloud Identity Summit Konferenz: <https://www.identitysummit.cloud>
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Statische Seite mit Astro und Tailwind CSS, gehostet auf Azure Static Web Apps.
 
-## 🚀 Project Structure
+## Arbeiten am Projekt
 
-Inside of your Astro project, you'll see the following folders and files:
+- Das GitHub-Repo [GregorReimling/identitysummit-swa](https://github.com/GregorReimling/identitysummit-swa) ist der maßgebliche Stand.
+- Lokal wird unter `C:\Coding\identitysummit-swa` gearbeitet. **OneDrive wird nicht mehr genutzt.**
+- Änderungen laufen über einen Branch und einen Pull Request. Ein Merge nach `main` veröffentlicht die Seite.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+Voraussetzung ist Node.js ab 22.12.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+| Befehl | Zweck |
+| :-- | :-- |
+| `npm ci` | Abhängigkeiten installieren |
+| `npm run dev` | Entwicklungsserver auf `localhost:4321` |
+| `npm run build` | Seite nach `dist/` bauen |
+| `npm run preview` | Gebaute Seite lokal ansehen |
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Details zu Aufbau und Jahreswechsel stehen in [AI-CONTEXT.md](AI-CONTEXT.md).
