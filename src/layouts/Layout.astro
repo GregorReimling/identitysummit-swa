@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
-import Footer from '../components/Footer.astro'; 
+import Footer from '../components/Footer.astro';
+import { pastYears } from '../data/years'; 
 
 const { 
-    title = "Cloud Identity Summit 2026",
-    description = "The community conference for cloud identity professionals. Join us on November 3, 2026, in Frankfurt, Germany for deep insights on identity, security, and access management.",
+    title = "Cloud Identity Summit",
+    description = "The community conference for cloud identity professionals. Deep insights on identity, security, and access management. See you again in Q3 2027.",
     image = "/social-share.jpg"
 } = Astro.props;
 
@@ -35,8 +36,6 @@ const socialImageURL = new URL(image, site);
         </a>
         
         <div class="hidden md:flex gap-10 items-center">
-            <a href="/agenda" class="text-slate-200 hover:text-white transition text-lg font-medium">Agenda</a>
-            <a href="/speaker" class="text-slate-200 hover:text-white transition text-lg font-medium">Speakers</a>
             <a href="/team" class="text-slate-200 hover:text-white transition text-lg font-medium">Team</a>
             <a href="/sponsors" class="text-slate-200 hover:text-white transition text-lg font-medium">Sponsors</a>
             
@@ -47,7 +46,7 @@ const socialImageURL = new URL(image, site);
                 </span>
                 <div class="absolute top-full left-0 pt-1 hidden group-hover:flex flex-col z-50">
                     <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 min-w-48 shadow-2xl flex flex-col gap-1">
-                        {[2025, 2024, 2023, 2022, 2021, 2020].map(year => (
+                        {pastYears.map(year => (
                             <a href={`/archive/${year}`} class="px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg text-sm whitespace-nowrap transition-colors">
                                 Cloud Identity Summit {year}
                             </a>
@@ -66,14 +65,12 @@ const socialImageURL = new URL(image, site);
     </nav>
 
     <div id="mobile-menu" class="hidden md:hidden absolute top-24 left-0 w-full bg-slate-950/95 border-b border-slate-800 p-8 flex flex-col gap-6 text-center z-40">
-        <a href="/agenda" class="text-2xl text-white font-medium">Agenda</a>
-        <a href="/speaker" class="text-2xl text-white font-medium">Speakers</a>
         <a href="/team" class="text-2xl text-white font-medium">Team</a>
         <a href="/sponsors" class="text-2xl text-white font-medium">Sponsors</a>
         <a href="/venue" class="text-2xl text-white font-medium">Venue</a>
         <div class="flex flex-col gap-3">
             <span class="text-sm text-slate-500 uppercase tracking-widest">Past Summits</span>
-            {[2025, 2024, 2023, 2022, 2021, 2020].map(year => (
+            {pastYears.map(year => (
                 <a href={`/archive/${year}`} class="text-lg text-slate-300 font-medium">CIS {year}</a>
             ))}
         </div>

@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 // Hier definieren wir alle Jahre und ihre entsprechenden Sessionize-IDs
 export function getStaticPaths() {
     return [
+        { params: { year: '2026' }, props: { title: 'Cloud Identity Summit 2026', speakerId: 'zypgzww2', agendaId: 'zypgzww2' } },
         { params: { year: '2025' }, props: { title: 'Cloud Identity Summit 2025', speakerId: '0d18vdnf', agendaId: '0d18vdnf' } },
         { params: { year: '2024' }, props: { title: 'Cloud Identity Summit 2024', speakerId: '0d18vdnf', agendaId: 'glp2606c' } },
         { params: { year: '2023' }, props: { title: 'Cloud Identity Summit 2023', speakerId: '4bxdehxn', agendaId: '4bxdehxn' } },
@@ -59,7 +60,16 @@ const { title, speakerId, agendaId } = Astro.props;
                 </div>
             </section>
         )}
-        
+
+        <!-- Sessionize laedt pro Seite nur das erste Embed; das zweite hier ohne Tab-Logik nachladen. -->
+        <script is:inline>
+            document.addEventListener('DOMContentLoaded', async function () {
+                const second = document.querySelectorAll('[data-sessionize-load-url]')[1];
+                if (!second) return;
+                const response = await fetch(second.getAttribute('data-sessionize-load-url'));
+                if (response.ok) second.innerHTML = await response.text();
+            });
+        </script>
     </main>
 </Layout>
 
