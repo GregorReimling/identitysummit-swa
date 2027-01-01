@@ -10,7 +10,7 @@ Projektstand für neue KI-Sessions. Stand: Januar 2027.
 
 ## Technik
 
-- Astro 6 (statisch), Tailwind CSS 4, Node.js ab 22.12
+- Astro 7 (statisch), Tailwind CSS 4, Node.js ab 22.23.4
 - Hosting: Azure Static Web Apps
 - Deployment: `.github/workflows/azure-static-web-apps.yml` bei Push auf `main`, Secret `AZURE_STATIC_WEB_APPS_API_TOKEN`
 - Build-Check für Pull Requests: `.github/workflows/build.yml`
