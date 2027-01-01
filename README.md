@@ -10,7 +10,7 @@ Statische Seite mit Astro und Tailwind CSS, gehostet auf Azure Static Web Apps.
 - Lokal wird unter `C:\Coding\identitysummit-swa` gearbeitet. **OneDrive wird nicht mehr genutzt.**
 - Änderungen laufen über einen Branch und einen Pull Request. Ein Merge nach `main` veröffentlicht die Seite.
 
-Voraussetzung ist Node.js ab 22.12.
+Voraussetzung ist Node.js ab 22.23.4.
 
 | Befehl | Zweck |
 | :-- | :-- |
